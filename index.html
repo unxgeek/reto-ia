@@ -1,0 +1,679 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<title>Reto 14 días — Emprendiendo en la Era de la IA</title>
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght,SOFT@9..144,300..900,0..100&family=Inter+Tight:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:          #121014;
+  --bg-2:        #1c1920;
+  --bg-3:        #24202a;
+  --ink:         #f3ece0;
+  --ink-muted:   rgba(243,236,224,0.72);
+  --ink-faint:   rgba(243,236,224,0.42);
+  --ink-ghost:   rgba(243,236,224,0.18);
+  --accent:      #e5570b;
+  --accent-soft: #d97757;
+  --deep:        #2a1f2e;
+  --line:        #3a3640;
+  --line-soft:   rgba(243,236,224,0.08);
+  --danger:      #ff7a4a;
+  --ok:          #7ad99e;
+  --serif:       'Fraunces', 'Times New Roman', serif;
+  --sans:        'Inter Tight', system-ui, sans-serif;
+  --mono:        'JetBrains Mono', monospace;
+  --maxw:        1200px;
+}
+
+* { box-sizing: border-box; }
+html, body {
+  margin: 0; padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 18px;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+body {
+  background:
+    radial-gradient(1200px 600px at 90% -10%, rgba(229,87,11,0.08) 0%, transparent 60%),
+    radial-gradient(900px 500px at -10% 110%, rgba(42,31,46,0.55) 0%, transparent 60%),
+    var(--bg);
+  min-height: 100vh;
+}
+
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+/* ===== Layout ===== */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 32px; }
+
+/* ===== Top meta bar ===== */
+.meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  padding: 28px 0 0;
+}
+.meta .dot { opacity: 0.5; margin: 0 6px; }
+.meta a { text-decoration: none; color: inherit; border-bottom: 1px dotted var(--ink-ghost); padding-bottom: 2px; }
+.meta a:hover { color: var(--accent); border-bottom-color: var(--accent); }
+
+/* ===== Hero ===== */
+.hero { padding: 72px 0 24px; }
+.kicker {
+  font-family: var(--mono);
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 18px;
+}
+h1.hero-title {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(56px, 8vw, 136px);
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  margin: 0 0 28px;
+  text-wrap: pretty;
+}
+h1.hero-title em {
+  font-style: italic;
+  color: var(--accent);
+}
+.lede {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: clamp(22px, 2.4vw, 32px);
+  color: var(--ink-muted);
+  max-width: 720px;
+  margin: 0;
+  line-height: 1.35;
+}
+
+/* ===== Countdown ===== */
+.countdown-bar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: end;
+  margin: 56px 0 0;
+  padding: 22px 0 22px;
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line-soft);
+}
+.countdown-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 8px;
+}
+.countdown-deadline {
+  font-family: var(--serif);
+  font-size: 26px;
+  color: var(--ink);
+}
+.countdown-boxes {
+  display: flex;
+  gap: 6px;
+}
+.cd-box {
+  min-width: 78px;
+  padding: 10px 14px 12px;
+  text-align: center;
+}
+.cd-val {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 54px;
+  line-height: 1;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
+}
+.cd-unit {
+  font-family: var(--mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-top: 6px;
+}
+
+/* ===== Sections ===== */
+.section { padding: 72px 0; }
+.section h2 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(40px, 4.5vw, 68px);
+  line-height: 1;
+  letter-spacing: -0.02em;
+  margin: 0 0 40px;
+}
+.section h2 em { font-style: italic; color: var(--accent); }
+
+/* ===== Steps (the 4-step method) ===== */
+.steps {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1px;
+  background: var(--line-soft);
+  border: 1px solid var(--line-soft);
+}
+.step {
+  background: var(--bg);
+  padding: 36px 32px 40px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  position: relative;
+}
+.step:hover { background: var(--bg-2); }
+.step-num {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+.step-title {
+  font-family: var(--serif);
+  font-size: 40px;
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+.step-body {
+  color: var(--ink-muted);
+  font-size: 17px;
+  line-height: 1.55;
+  margin: 0;
+}
+
+/* ===== Premio banner ===== */
+.premio {
+  margin: 72px 0;
+  padding: 48px 44px;
+  background:
+    linear-gradient(135deg, rgba(229,87,11,0.12) 0%, rgba(42,31,46,0.4) 100%);
+  border: 1px solid var(--accent);
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 32px;
+  align-items: center;
+}
+.premio-mark {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 300;
+  font-size: 96px;
+  line-height: 1;
+  color: var(--accent);
+  letter-spacing: -0.04em;
+}
+.premio-label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+.premio-title {
+  font-family: var(--serif);
+  font-size: 34px;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 6px;
+}
+.premio-sub {
+  color: var(--ink-muted);
+  font-size: 16px;
+  margin: 0;
+}
+
+/* ===== Form ===== */
+.form-wrap {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 72px;
+  align-items: start;
+}
+.form-aside h3 {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: 40px;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin: 0 0 18px;
+}
+.form-aside p {
+  color: var(--ink-muted);
+  font-size: 16px;
+  margin: 0 0 14px;
+}
+.form-aside .hint {
+  margin-top: 22px;
+  padding: 14px 16px;
+  background: var(--bg-2);
+  border-left: 2px solid var(--accent);
+  font-size: 14px;
+  color: var(--ink-muted);
+  font-family: var(--mono);
+  line-height: 1.5;
+}
+
+form { display: flex; flex-direction: column; gap: 0; }
+.field {
+  padding: 18px 0;
+  border-bottom: 1px solid var(--line-soft);
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 24px;
+  align-items: baseline;
+}
+.field:first-of-type { border-top: 1px solid var(--line-soft); }
+.field label {
+  font-family: var(--mono);
+  font-size: 12px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  padding-top: 8px;
+}
+.field label .req { color: var(--accent); margin-left: 3px; }
+.field label .opt { color: var(--ink-faint); font-size: 10px; margin-left: 4px; }
+
+.field .control { position: relative; }
+.field input,
+.field textarea {
+  width: 100%;
+  background: transparent;
+  border: none;
+  border-bottom: 1px solid var(--ink-ghost);
+  color: var(--ink);
+  font-family: var(--serif);
+  font-size: 24px;
+  line-height: 1.4;
+  padding: 8px 0 10px;
+  resize: vertical;
+  transition: border-color 0.15s;
+}
+.field textarea { font-family: var(--sans); font-size: 17px; min-height: 84px; line-height: 1.5; }
+.field input::placeholder,
+.field textarea::placeholder {
+  color: var(--ink-faint);
+  font-style: italic;
+}
+.field input:hover,
+.field textarea:hover { border-bottom-color: var(--ink-muted); }
+.field input:focus,
+.field textarea:focus { outline: none; border-bottom-color: var(--accent); }
+
+.submit-row {
+  padding-top: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+}
+.submit-note {
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  max-width: 360px;
+  line-height: 1.5;
+}
+button.submit {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: italic;
+  font-size: 32px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  background: var(--accent);
+  color: var(--bg);
+  border: none;
+  padding: 20px 38px;
+  cursor: pointer;
+  transition: transform 0.15s, background 0.15s;
+  white-space: nowrap;
+}
+button.submit:hover { background: var(--accent-soft); transform: translateX(3px); }
+button.submit .arrow {
+  display: inline-block;
+  margin-left: 10px;
+  transition: transform 0.15s;
+}
+button.submit:hover .arrow { transform: translateX(4px); }
+
+.success-banner {
+  display: none;
+  padding: 24px 28px;
+  border: 1px solid var(--ok);
+  background: rgba(122,217,158,0.08);
+  margin-bottom: 28px;
+}
+.success-banner.on { display: block; }
+.success-banner h4 {
+  font-family: var(--serif); font-size: 22px; font-weight: 500; margin: 0 0 4px;
+  color: var(--ok);
+}
+.success-banner p { margin: 0; font-size: 14px; color: var(--ink-muted); }
+
+/* ===== Footer ===== */
+footer {
+  margin-top: 80px;
+  padding: 36px 0 44px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 24px;
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+footer .callback {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: 16px;
+  letter-spacing: 0;
+  text-transform: none;
+  color: var(--ink-muted);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 880px) {
+  .wrap { padding: 0 24px; }
+  .hero { padding: 48px 0 16px; }
+  .steps { grid-template-columns: 1fr; }
+  .countdown-bar { grid-template-columns: 1fr; gap: 16px; }
+  .countdown-boxes { flex-wrap: wrap; }
+  .cd-box { min-width: 64px; padding: 6px 8px 8px; }
+  .cd-val { font-size: 42px; }
+  .premio { grid-template-columns: 1fr; padding: 32px 28px; gap: 16px; }
+  .premio-mark { font-size: 64px; }
+  .form-wrap { grid-template-columns: 1fr; gap: 36px; }
+  .field { grid-template-columns: 1fr; gap: 6px; }
+  .field label { padding-top: 0; }
+  .field input, .field textarea { font-size: 20px; }
+  .submit-row { flex-direction: column; align-items: stretch; }
+  button.submit { font-size: 26px; padding: 18px 28px; text-align: center; }
+  footer { flex-direction: column; align-items: flex-start; }
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+
+  <div class="meta">
+    <span>Carlos Rocha Cuevas <span class="dot">●</span> Conalep Manzanillo <span class="dot">●</span> 22 abr 2026</span>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section class="hero">
+    <div class="kicker">Reto de 14 días · Acto III · Decidir</div>
+    <h1 class="hero-title">
+      Elige una tarea,<br/>prueba la IA,<br/><em>comparte el resultado.</em>
+    </h1>
+    <p class="lede">
+      No me cuenten que aprendieron sobre IA. <strong style="color: var(--ink); font-weight: 400;">Muéstrenme qué hicieron con ella.</strong>
+      Catorce días. Tres modelos gratuitos. Una tarea real.
+    </p>
+
+    <!-- Countdown -->
+    <div class="countdown-bar" aria-live="polite">
+      <div>
+        <div class="countdown-label">Cierra el</div>
+        <div class="countdown-deadline">6 de mayo 2026 · 23:59 hrs</div>
+      </div>
+      <div class="countdown-boxes" id="cd">
+        <div class="cd-box"><div class="cd-val" id="cd-d">00</div><div class="cd-unit">días</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-h">00</div><div class="cd-unit">horas</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-m">00</div><div class="cd-unit">min</div></div>
+        <div class="cd-box"><div class="cd-val" id="cd-s">00</div><div class="cd-unit">seg</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== 4 STEPS ===== -->
+  <section class="section">
+    <h2>El método, en <em>cuatro pasos</em>.</h2>
+    <div class="steps">
+      <div class="step">
+        <div class="step-num">01 · Identificar</div>
+        <div class="step-title">Elige una tarea repetitiva.</div>
+        <p class="step-body">Escolar, reporte, análisis, resumen, investigación. Algo real que haces hoy — no inventen ejemplos.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02 · Experimentar</div>
+        <div class="step-title">Prueba los tres modelos.</div>
+        <p class="step-body">ChatGPT, Claude.ai y Gemini — los tres son gratis. Ajusta prompts. Documenta lo que funciona y lo que no.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03 · Evaluar</div>
+        <div class="step-title">Mide mejora real.</div>
+        <p class="step-body">Tiempo ahorrado, limitaciones que viste, criterio que tuviste que poner tú. Sé honesto con las fallas.</p>
+      </div>
+      <div class="step">
+        <div class="step-num">04 · Compartir</div>
+        <div class="step-title">Escríbeme el resultado.</div>
+        <p class="step-body">Llena este formulario. Los 10 mejores reciben 30 minutos de mentoría 1:1 conmigo.</p>
+      </div>
+    </div>
+
+    <!-- Premio -->
+    <div class="premio">
+      <div class="premio-mark">10</div>
+      <div>
+        <div class="premio-label">Premio</div>
+        <h3 class="premio-title">Mentoría 1:1 de 30 minutos con Carlos Rocha.</h3>
+        <p class="premio-sub">
+          Para los 10 mejores envíos. Treinta minutos que valen más que una plática genérica de dos horas —
+          preparo tu caso antes, tú llegas con preguntas concretas, salimos con un siguiente paso claro.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== FORM ===== -->
+  <section class="section" id="form">
+    <h2>Comparte tu <em>resultado.</em></h2>
+
+    <div class="success-banner" id="success">
+      <h4>✓ Se abrió tu cliente de correo.</h4>
+      <p>Revisa que el mensaje incluya todos los datos, agrega capturas o links si los tienes, y envíalo. Si no se abrió, copia los datos manualmente a un correo dirigido a <strong><a href="mailto:carlos@colima.digital">carlos@colima.digital</a></strong>.</p>
+    </div>
+
+    <div class="form-wrap">
+      <aside class="form-aside">
+        <h3>Antes de enviar.</h3>
+        <p>Sé específico. Un link al resultado vale más que diez párrafos de descripción.</p>
+        <p>Si vas a mandar capturas, súbelas primero a Google Drive / Imgur / GitHub y pega el link — el correo no carga archivos pesados.</p>
+        <div class="hint">
+          Al enviar, se abrirá tu cliente de correo con el mensaje listo para <strong style="color: var(--accent);"><a href="mailto:carlos@colima.digital">carlos@colima.digital</a></strong>.
+        </div>
+      </aside>
+
+      <form id="retoForm" autocomplete="on" novalidate>
+        <div class="field">
+          <label for="f-nombre">Nombre completo<span class="req">*</span></label>
+          <div class="control"><input id="f-nombre" name="nombre" type="text" required placeholder="Ej. Ana Luisa García Ramírez" /></div>
+        </div>
+
+        <div class="field">
+          <label for="f-carrera">Carrera · semestre<span class="req">*</span></label>
+          <div class="control"><input id="f-carrera" name="carrera" type="text" required placeholder="Ej. Informática · 4° semestre" /></div>
+        </div>
+
+        <div class="field">
+          <label for="f-whatsapp">WhatsApp<span class="req">*</span></label>
+          <div class="control"><input id="f-whatsapp" name="whatsapp" type="tel" required placeholder="314 123 4567" /></div>
+        </div>
+
+        <div class="field">
+          <label for="f-correo">Correo<span class="req">*</span></label>
+          <div class="control"><input id="f-correo" name="correo" type="email" required placeholder="tucorreo@ejemplo.com" /></div>
+        </div>
+
+        <div class="field">
+          <label for="f-link">Link al resultado<span class="opt">opcional</span></label>
+          <div class="control"><input id="f-link" name="link" type="url" placeholder="https://drive.google.com/... o https://github.com/..." /></div>
+        </div>
+
+        <div class="field">
+          <label for="f-tarea">Qué tarea elegiste<span class="req">*</span></label>
+          <div class="control"><textarea id="f-tarea" name="tarea" required placeholder="Ej. Hacer el resumen semanal de noticias de puerto para mi clase de logística — antes me tomaba 3 horas todos los domingos."></textarea></div>
+        </div>
+
+        <div class="field">
+          <label for="f-herramientas">Herramientas que usaste<span class="req">*</span></label>
+          <div class="control"><input id="f-herramientas" name="herramientas" type="text" required placeholder="Ej. Claude.ai + Gemini para validar · 1 prompt largo + 4 refinamientos" /></div>
+        </div>
+
+        <div class="field">
+          <label for="f-descripcion">Qué hiciste · cómo lo hiciste<span class="req">*</span></label>
+          <div class="control"><textarea id="f-descripcion" name="descripcion" required placeholder="1–2 párrafos. ¿Qué prompt usaste? ¿Qué falló al principio? ¿Cómo lo ajustaste?"></textarea></div>
+        </div>
+
+        <div class="field">
+          <label for="f-aprendi">Qué aprendiste<span class="req">*</span></label>
+          <div class="control"><textarea id="f-aprendi" name="aprendi" required placeholder="Tiempo ahorrado, limitaciones que viste, criterio que tuviste que poner tú. Sé honesto con las fallas."></textarea></div>
+        </div>
+
+        <div class="submit-row">
+          <div class="submit-note">
+            Al enviar aceptas que tu resultado puede compartirse (con crédito) como ejemplo en futuras charlas.
+          </div>
+          <button type="submit" class="submit">
+            Enviar mi resultado <span class="arrow">→</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer>
+    <div>
+      Carlos Rocha Cuevas <span class="dot">·</span> <a href="mailto:carlos@colima.digital" style="text-decoration:none; border-bottom: 1px dotted var(--ink-ghost); padding-bottom: 2px;">carlos@colima.digital</a>
+    </div>
+    <div class="callback">
+      La mejor forma de predecir el futuro es <em style="color: var(--accent);">construirlo</em>.
+    </div>
+  </footer>
+
+</div>
+
+<script>
+// ===== Countdown =====
+(function(){
+  const deadline = new Date('2026-05-06T23:59:00-06:00').getTime();
+  const dEl = document.getElementById('cd-d');
+  const hEl = document.getElementById('cd-h');
+  const mEl = document.getElementById('cd-m');
+  const sEl = document.getElementById('cd-s');
+  function pad(n){ return String(Math.max(0, n)).padStart(2, '0'); }
+  function tick() {
+    const now = Date.now();
+    let diff = Math.max(0, deadline - now);
+    const d = Math.floor(diff / 86400000); diff -= d * 86400000;
+    const h = Math.floor(diff / 3600000);  diff -= h * 3600000;
+    const m = Math.floor(diff / 60000);    diff -= m * 60000;
+    const s = Math.floor(diff / 1000);
+    dEl.textContent = pad(d);
+    hEl.textContent = pad(h);
+    mEl.textContent = pad(m);
+    sEl.textContent = pad(s);
+  }
+  tick();
+  setInterval(tick, 1000);
+})();
+
+// ===== Form → mailto =====
+(function(){
+  const form = document.getElementById('retoForm');
+  const success = document.getElementById('success');
+  const TO = 'carlos@colima.digital';
+
+  form.addEventListener('submit', function(e){
+    e.preventDefault();
+
+    // Native HTML5 validation first
+    if (!form.checkValidity()) {
+      form.reportValidity();
+      return;
+    }
+
+    const data = Object.fromEntries(new FormData(form));
+    const nombre = (data.nombre || '').trim();
+
+    const subject = `[Reto 14 días] ${nombre || 'Envío'}`;
+
+    const body = [
+      `— Reto 14 días · Emprendiendo en la Era de la IA —`,
+      ``,
+      `NOMBRE:       ${data.nombre || ''}`,
+      `CARRERA:      ${data.carrera || ''}`,
+      `WHATSAPP:     ${data.whatsapp || ''}`,
+      `CORREO:       ${data.correo || ''}`,
+      `LINK:         ${data.link || '(no incluido)'}`,
+      ``,
+      `— — —`,
+      ``,
+      `TAREA ELEGIDA:`,
+      data.tarea || '',
+      ``,
+      `HERRAMIENTAS:`,
+      data.herramientas || '',
+      ``,
+      `QUÉ HICE · CÓMO:`,
+      data.descripcion || '',
+      ``,
+      `QUÉ APRENDÍ:`,
+      data.aprendi || '',
+      ``,
+      `— — —`,
+      `Enviado desde la landing del reto.`
+    ].join('\n');
+
+    const mailto = `mailto:${TO}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+
+    // Open mail client
+    window.location.href = mailto;
+
+    // Show success banner after a beat
+    setTimeout(() => {
+      success.classList.add('on');
+      const y = success.getBoundingClientRect().top + window.scrollY - 120;
+      window.scrollTo({ top: y, behavior: 'smooth' });
+    }, 400);
+  });
+})();
+</script>
+
+</body>
+</html>
